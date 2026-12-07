@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-07
+
 ### Added
 
 - A device per watched TMB bus stop or metro station of Barcelona (optionally
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
   countdowns between reads, one read every 15 minutes at night, a pause on a 429.
 - Texts and documentation in English, French, German and Spanish.
 
-[Unreleased]: https://github.com/guim31/gladys-tmb-barcelona/commits/main
+[Unreleased]: https://github.com/guim31/gladys-tmb-barcelona/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/guim31/gladys-tmb-barcelona/releases/tag/v1.0.0
