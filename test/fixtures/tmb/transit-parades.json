@@ -1,0 +1,100 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "PARADES_ACTIVES.1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.1712, 41.387]
+      },
+      "properties": {
+        "ID_PARADA": 1,
+        "CODI_PARADA": 1103,
+        "NOM_PARADA": "Pl Catalunya - Portal de l'Àngel",
+        "DESC_PARADA": null,
+        "NOM_POBLACIO": "Barcelona",
+        "TIPIFICACIO_PARADA": "N",
+        "DATA": "2026-11-26Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PARADES_ACTIVES.2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.169, 41.3866]
+      },
+      "properties": {
+        "ID_PARADA": 2,
+        "CODI_PARADA": 1104,
+        "NOM_PARADA": "Pl Catalunya - Rda Universitat",
+        "DESC_PARADA": null,
+        "NOM_POBLACIO": "Barcelona",
+        "TIPIFICACIO_PARADA": "N",
+        "DATA": "2026-11-26Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PARADES_ACTIVES.3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.161, 41.3955]
+      },
+      "properties": {
+        "ID_PARADA": 3,
+        "CODI_PARADA": 2775,
+        "NOM_PARADA": "Pg de Gràcia - Diagonal",
+        "DESC_PARADA": null,
+        "NOM_POBLACIO": "Barcelona",
+        "TIPIFICACIO_PARADA": "N",
+        "DATA": "2026-11-26Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PARADES_ACTIVES.4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.188, 41.38]
+      },
+      "properties": {
+        "ID_PARADA": 4,
+        "CODI_PARADA": 1401,
+        "NOM_PARADA": "Pg Joan de Borbó - Barceloneta",
+        "DESC_PARADA": null,
+        "NOM_POBLACIO": "Barcelona",
+        "TIPIFICACIO_PARADA": "N",
+        "DATA": "2026-11-26Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PARADES_ACTIVES.5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.144, 41.393]
+      },
+      "properties": {
+        "ID_PARADA": 5,
+        "CODI_PARADA": 3156,
+        "NOM_PARADA": "Diagonal - Pl Francesc Macià",
+        "DESC_PARADA": null,
+        "NOM_POBLACIO": "Barcelona",
+        "TIPIFICACIO_PARADA": "N",
+        "DATA": "2026-11-26Z"
+      }
+    }
+  ],
+  "totalFeatures": 5,
+  "numberMatched": 5,
+  "numberReturned": 5,
+  "timeStamp": "2026-11-26T07:00:00.000Z",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::4326"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "LINIES_METRO.1",
+      "geometry": null,
+      "properties": {
+        "ID_LINIA": 10,
+        "CODI_LINIA": 1,
+        "NOM_LINIA": "L1",
+        "DESC_LINIA": "Hospital de Bellvitge - Fondo",
+        "COLOR_LINIA": "CE1126",
+        "DATA": "2026-11-26Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LINIES_METRO.2",
+      "geometry": null,
+      "properties": {
+        "ID_LINIA": 30,
+        "CODI_LINIA": 3,
+        "NOM_LINIA": "L3",
+        "DESC_LINIA": "Zona Universitària - Trinitat Nova",
+        "COLOR_LINIA": "339933",
+        "DATA": "2026-11-26Z"
+      }
+    }
+  ],
+  "totalFeatures": 2,
+  "numberMatched": 2,
+  "numberReturned": 2,
+  "timeStamp": "2026-11-26T07:00:00.000Z",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::4326"
+    }
+  }
+}

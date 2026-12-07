@@ -1,0 +1,80 @@
+{
+  "timestamp": 1795680000000,
+  "parades": [
+    {
+      "codi_parada": "2775",
+      "nom_parada": "Pg de Gràcia - Diagonal",
+      "linies_trajectes": [
+        {
+          "id_operador": 2,
+          "transit_namespace": "bus",
+          "codi_linia": 112,
+          "nom_linia": "H12",
+          "id_sentit": 1,
+          "codi_trajecte": "1121",
+          "desti_trajecte": "Besòs Verneda",
+          "propers_busos": [
+            {
+              "temps_arribada": 1795680060000,
+              "id_bus": 8801,
+              "info_bus": {
+                "accessibilitat": {
+                  "estat_rampa": "SENSE_INCIDENCIA"
+                }
+              }
+            },
+            {
+              "temps_arribada": 1795680500000,
+              "id_bus": 8822,
+              "info_bus": {
+                "accessibilitat": {
+                  "estat_rampa": "SENSE_INCIDENCIA"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id_operador": 2,
+          "transit_namespace": "bus",
+          "codi_linia": 112,
+          "nom_linia": "H12",
+          "id_sentit": 2,
+          "codi_trajecte": "1122",
+          "desti_trajecte": "Gornal",
+          "propers_busos": [
+            {
+              "temps_arribada": 1795680330000,
+              "id_bus": 8810,
+              "info_bus": {
+                "accessibilitat": {
+                  "estat_rampa": "SENSE_INCIDENCIA"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id_operador": 2,
+          "transit_namespace": "bus",
+          "codi_linia": 207,
+          "nom_linia": "7",
+          "id_sentit": 1,
+          "codi_trajecte": "0071",
+          "desti_trajecte": "Zona Universitària",
+          "propers_busos": [
+            {
+              "temps_arribada": 1795680900000,
+              "id_bus": 3102,
+              "info_bus": {
+                "accessibilitat": {
+                  "estat_rampa": "SENSE_INCIDENCIA"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

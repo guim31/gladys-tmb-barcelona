@@ -1,0 +1,21 @@
+{
+  "timestamp": 1795680000000,
+  "parades": [
+    {
+      "codi_parada": "1103",
+      "nom_parada": "Pl Catalunya - Portal de l'Àngel",
+      "linies_trajectes": [
+        {
+          "id_operador": 2,
+          "transit_namespace": "bus",
+          "codi_linia": 215,
+          "nom_linia": "V15",
+          "id_sentit": 1,
+          "codi_trajecte": "2151",
+          "desti_trajecte": "Barceloneta",
+          "propers_busos": []
+        }
+      ]
+    }
+  ]
+}
