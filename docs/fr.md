@@ -132,8 +132,8 @@ TMB ne publie aucun quota de requêtes pour son API gratuite. L'intégration les
 - quand rien n'est annoncé à aucun arrêt suivi (le métro et la plupart des bus TMB s'arrêtent vers
   minuit), une lecture tous les quarts d'heure ; quand le premier passage est à plus de 30 minutes,
   les lectures attendent 25 minutes avant lui ;
-- une réponse HTTP 429 suspend les lectures 15 minutes ; des identifiants refusés les arrêtent jusqu'à
-  leur changement ; le widget et l'action de scène ne déclenchent jamais de lecture ;
+- une réponse HTTP 429 suspend les lectures 15 minutes ; des identifiants refusés les arrêtent une heure
+  ou jusqu'à leur changement ; le widget et l'action de scène ne déclenchent jamais de lecture ;
 - chercher un arrêt télécharge la liste des arrêts (environ 2,7 Mo) ou des stations (une requête par
   ligne de métro) une fois par jour ; ajouter un arrêt coûte une ou deux requêtes.
 
@@ -146,7 +146,7 @@ minute ; TMB ne donne ni horaire théorique, ni retard, ni suppression.
 - **« Saisissez votre app_id et votre app_key TMB »** : collez les deux valeurs de votre application
   dans la configuration.
 - **« TMB refuse l'app_id et l'app_key »** : vérifiez-les (sans espace, la valeur entière, la même
-  application) ; rien n'est lu tant qu'ils ne changent pas.
+  application) ; rien n'est lu pendant une heure, ou jusqu'à leur changement.
 - **« TMB répond trop de requêtes »** : lisez moins souvent ou suivez moins d'arrêts ; les lectures
   reprennent après 15 minutes.
 - **Aucun appareil dans Découverte** : ajoutez d'abord l'arrêt, avec « Ajouter un arrêt ».

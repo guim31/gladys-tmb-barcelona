@@ -132,8 +132,8 @@ sparsam damit um:
 - wenn an keiner verfolgten Haltestelle etwas angekündigt ist (U-Bahn und die meisten TMB-Busse
   enden gegen Mitternacht), ein Lesen alle 15 Minuten; liegt die erste Ankunft mehr als 30 Minuten
   entfernt, wartet das Lesen bis 25 Minuten davor;
-- eine HTTP-429-Antwort pausiert das Lesen 15 Minuten; abgelehnte Zugangsdaten stoppen es, bis sie
-  sich ändern; Widget und Szenen-Aktion lösen nie ein Lesen aus;
+- eine HTTP-429-Antwort pausiert das Lesen 15 Minuten; abgelehnte Zugangsdaten stoppen es eine Stunde
+  lang oder bis sie sich ändern; Widget und Szenen-Aktion lösen nie ein Lesen aus;
 - eine Suche lädt einmal am Tag die Liste der Haltestellen (etwa 2,7 MB) oder der Stationen (eine
   Anfrage pro U-Bahn-Linie); das Hinzufügen kostet ein oder zwei Anfragen.
 
@@ -146,7 +146,7 @@ liefert weder Fahrplan noch Verspätung oder Ausfall.
 - **„Gib deine TMB-app_id und deinen app_key ein“**: Füge beide Werte deiner Anwendung in der
   Konfiguration ein.
 - **„TMB lehnt app_id und app_key ab“**: Prüfe sie (ohne Leerzeichen, der ganze Wert, dieselbe
-  Anwendung); bis zur Änderung wird nichts gelesen.
+  Anwendung); eine Stunde lang oder bis zur Änderung wird nichts gelesen.
 - **„TMB meldet zu viele Anfragen“**: Lies seltener oder verfolge weniger Haltestellen; das Lesen
   läuft nach 15 Minuten weiter.
 - **Kein Gerät in „Entdecken“**: Füge zuerst die Haltestelle mit „Haltestelle hinzufügen“ hinzu.

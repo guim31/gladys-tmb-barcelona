@@ -40,7 +40,7 @@ The full guide is in [`docs/en.md`](docs/en.md) ([fr](docs/fr.md), [de](docs/de.
 - Between two reads, a 30-second tick ages the board: the countdowns and the trigger follow the
   predicted times without any request.
 - With nothing announced at any watched stop (the night), one read every 15 minutes. A 429 pauses the
-  reads 15 minutes; refused credentials stop them until they change.
+  reads 15 minutes; refused credentials stop them for an hour or until they change.
 - `transit/parades` and `transit/linies/metro/…/estacions` serve the stop search (once a day). The
   credentials travel in the query string, as the API requires, and are never logged.
 

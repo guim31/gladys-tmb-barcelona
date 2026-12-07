@@ -133,7 +133,7 @@ TMB no publica ninguna cuota de peticiones para su API gratuita. Aun así, la in
   terminan hacia medianoche), una lectura cada 15 minutos; cuando la primera llegada está a más de 30
   minutos, las lecturas esperan hasta 25 minutos antes;
 - una respuesta HTTP 429 detiene las lecturas 15 minutos; unas credenciales rechazadas las detienen
-  hasta que cambien; el widget y la acción de escena nunca provocan una lectura;
+  una hora o hasta que cambien; el widget y la acción de escena nunca provocan una lectura;
 - buscar una parada descarga una vez al día la lista de paradas (unos 2,7 MB) o de estaciones (una
   petición por línea de metro); añadir una parada cuesta una o dos peticiones.
 
@@ -146,7 +146,7 @@ TMB no da horario teórico, retraso ni cancelación.
 - **«Introduzca su app_id y su app_key de TMB»**: pegue los dos valores de su aplicación en la
   configuración.
 - **«TMB rechaza el app_id y el app_key»**: compruébelos (sin espacios, el valor completo, la misma
-  aplicación); no se lee nada hasta que cambien.
+  aplicación); no se lee nada durante una hora o hasta que cambien.
 - **«TMB responde demasiadas peticiones»**: lea con menos frecuencia o siga menos paradas; las
   lecturas se reanudan tras 15 minutos.
 - **Ningún dispositivo en Descubrir**: añada primero la parada con «Añadir una parada».

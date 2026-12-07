@@ -91,6 +91,7 @@ export function buildStopDevice(gladys, watch, language) {
     external_id: ids.device,
     should_poll: false,
     // What is needed to watch the stop again when /data is lost.
+    // Empty ones are left out (an empty value may be refused by the core).
     params: [
       { name: 'mode', value: watch.mode },
       { name: 'stop_id', value: String(watch.id) },
@@ -98,7 +99,7 @@ export function buildStopDevice(gladys, watch, language) {
       { name: 'codes', value: (watch.codes ?? []).join(',') },
       { name: 'lines', value: (watch.lines ?? []).join(',') },
       { name: 'direction', value: watch.direction ?? '' },
-    ],
+    ].filter((param) => param.value !== ''),
     features: [
       countdown(names.next, ids.feature('next')),
       countdown(names.following, ids.feature('following')),

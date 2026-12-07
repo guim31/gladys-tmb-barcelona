@@ -125,7 +125,7 @@ TMB publishes no request quota for its free API. The integration spends requests
 - when nothing is announced at any watched stop (the metro and most TMB buses stop around midnight),
   one read every 15 minutes; when the first arrival is more than 30 minutes away, the reads wait
   until 25 minutes before it;
-- an HTTP 429 answer pauses the reads 15 minutes; refused credentials stop them until they change;
+- an HTTP 429 answer pauses the reads 15 minutes; refused credentials stop them for an hour or until they change;
   the widget and the scene action never trigger a read;
 - finding a stop downloads the list of stops (about 2.7 MB) or of stations (one request per metro
   line) once a day; adding a stop costs one or two requests.
@@ -139,7 +139,7 @@ delay or cancellation.
 - **"Enter your TMB app_id and app_key"**: paste both values of your application in the
   configuration.
 - **"TMB refuses the app_id and app_key"**: check them (no space, the whole value, the same
-  application); nothing is read until they change.
+  application); nothing is read for an hour, or until they change.
 - **"TMB answers too many requests"**: read less often or watch fewer stops; the reads resume after
   15 minutes.
 - **No device in Discover**: add the stop first, with "Add a stop".

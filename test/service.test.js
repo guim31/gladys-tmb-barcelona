@@ -419,3 +419,83 @@ test('the scene action: a sentence, a line filter, red for an unknown stop', asy
   assert.equal(gone.success, false);
   assert.equal(gone.error.fr, "Cet arrêt n'est plus suivi.");
 });
+
+test('a vehicle back on its next passage fires the trigger again', async (t) => {
+  const w = await world(t);
+  await action(w, 'add_stop', { mode: 'metro', stop: 'Catalunya', lines: 'L1' });
+  await create(w, 'Catalunya');
+  // An hour later, train 121 is announced again towards Fondo, 5 min away.
+  w.clock.advance(60 * 60000);
+  const body = w.network.metro;
+  const train = body.linies[0].estacions[0].linies_trajectes[0].propers_trens[0];
+  train.temps_arribada = w.clock.now() + 5 * 60000 + 30000;
+  await w.service.refresh();
+  const before = w.fake.sceneEvents.length;
+  for (let i = 0; i < 4; i += 1) {
+    w.clock.advance(60000);
+    await w.service.tick();
+  }
+  const fired = w.fake.sceneEvents
+    .slice(before)
+    .filter((e) => e.data.destination === 'Fondo')
+    .map((e) => e.data.threshold);
+  assert.deepEqual(fired, ['4', '3', '2', '1']);
+});
+
+test('a 429 then another error: the 429 pause no longer holds', async (t) => {
+  const w = await world(t);
+  await action(w, 'add_stop', { mode: 'bus', stop: '1103' });
+  await create(w, 'Portal');
+  w.network.fail = 429;
+  w.clock.advance(120000);
+  await w.service.tick();
+  w.network.fail = 500;
+  w.clock.advance(QUOTA_PAUSE_MINUTES * 60000);
+  await w.service.tick();
+  assert.equal(w.service.quotaPaused(), false);
+  assert.match(w.fake.connectionStatus.message.en, /cannot be reached \(api\.tmb\.cat: HTTP 500\)/);
+  // Gladys restarts: the status stays red while TMB fails.
+  await w.service.resync(w.service.config);
+  assert.equal(w.fake.connectionStatus.connected, false);
+});
+
+test('refused credentials are tried again after an hour', async (t) => {
+  const w = await world(t);
+  await action(w, 'add_stop', { mode: 'bus', stop: '1103' });
+  await create(w, 'Portal');
+  w.network.fail = 401;
+  w.clock.advance(120000);
+  await w.service.tick();
+  const count = w.network.calls.length;
+  w.network.fail = null;
+  w.clock.advance(59 * 60000);
+  await w.service.tick();
+  assert.equal(w.network.calls.length, count);
+  w.clock.advance(60000);
+  await w.service.tick();
+  assert.equal(w.network.calls.length, count + 1);
+  assert.equal(w.fake.connectionStatus.connected, true);
+});
+
+test('a stop removed then added again while its device stayed: read at once', async (t) => {
+  const w = await world(t);
+  await action(w, 'add_stop', { mode: 'bus', stop: '1103' });
+  const device = await create(w, 'Portal');
+  await action(w, 'remove_stop', { name: '1103' });
+  w.clock.advance(30000);
+  await action(w, 'add_stop', { mode: 'bus', stop: '1103' });
+  assert.equal(lastState(w, device, 'line'), 'V15 → Barceloneta');
+  const found = await w.fake.widgetGet('arrivals', { settings: { stop: device.external_id } });
+  assert.equal(found.data.content.components.at(-1).type, 'status');
+});
+
+test('a bus stop device carries no empty parameter', async (t) => {
+  const w = await world(t);
+  await action(w, 'add_stop', { mode: 'bus', stop: '1103' });
+  const device = discovered(w, 'Portal');
+  assert.deepEqual(
+    device.params.map((p) => p.name),
+    ['mode', 'stop_id', 'stop_name'],
+  );
+  assert.ok(device.params.every((p) => p.value !== ''));
+});

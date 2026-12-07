@@ -12,8 +12,8 @@
 //   most TMB buses stop around midnight), the reads slow down to one every
 //   15 minutes; when the first arrival is more than 30 minutes away, they
 //   wait until 25 minutes before it;
-// - a 429 pauses the reads 15 minutes; refused credentials stop them until
-//   the configuration changes.
+// - a 429 pauses the reads 15 minutes; refused credentials stop them for an
+//   hour, or until the configuration changes.
 //
 // The trigger fires once per arrival and threshold, never for an arrival
 // first seen inside its threshold: what was there when the integration
@@ -62,6 +62,12 @@ export const WAKE_BEFORE_MINUTES = 25;
 export const EMPTY_PAUSE_MINUTES = 15;
 // After a 429, before trying again.
 export const QUOTA_PAUSE_MINUTES = 15;
+// After refused credentials: tried again this late (a refusal may be a
+// passing hiccup of the TMB gateway), or at once when they change.
+export const KEY_RETRY_MINUTES = 60;
+// A vehicle announced again this much later than before is on its next
+// passage (a bus or train looping back): a new arrival for the trigger.
+const NEW_PASSAGE_MS = 15 * 60000;
 // The static network (stops, stations) is kept this long for the searches.
 const NETWORK_TTL_MS = 24 * 3600 * 1000;
 const SEARCH_RESULTS = 10;
@@ -70,7 +76,7 @@ const LANGS = ['en', 'fr', 'de', 'es'];
 // does not show it as stale ("no recent value" after 48 h).
 const HEARTBEAT_MS = 6 * 3600 * 1000;
 // "Arrival soon" thresholds of an arrival, kept in memory this long after it.
-const ARRIVAL_MEMORY_MS = 2 * 3600 * 1000;
+const ARRIVAL_MEMORY_MS = 5 * 60000;
 // Scene events sent per minute at most: the core refuses more than 300.
 const EVENTS_PER_MINUTE = 200;
 
@@ -264,6 +270,8 @@ export class TmbService {
       message = sayAll(TEXT, 'credentialsRefused');
     } else if (this.quotaPaused()) {
       message = sayAll(TEXT, 'quota', { minutes: QUOTA_PAUSE_MINUTES });
+    } else if (this.lastError) {
+      message = sayAll(TEXT, 'serviceDown', { error: this.lastError });
     }
     await (
       message
@@ -363,7 +371,7 @@ export class TmbService {
     if (this.inflight) {
       return;
     }
-    if (this.hasCredentials() && this.lastErrorKind !== 'key' && this.now() >= this.nextReadAt) {
+    if (this.hasCredentials() && this.now() >= this.nextReadAt) {
       await this.refresh();
       return;
     }
@@ -386,13 +394,15 @@ export class TmbService {
       // after it, shared by every caller arriving meanwhile.
       this.queuedRepublish ||= Boolean(options.republish);
       this.queuedForce ||= Boolean(options.force);
-      this.queued ??= this.inflight.then(() => {
-        const next = { republish: this.queuedRepublish, force: this.queuedForce };
-        this.queued = null;
-        this.queuedRepublish = false;
-        this.queuedForce = false;
-        return this.refresh(next);
-      });
+      this.queued ??= this.inflight
+        .catch(() => {})
+        .then(() => {
+          const next = { republish: this.queuedRepublish, force: this.queuedForce };
+          this.queued = null;
+          this.queuedRepublish = false;
+          this.queuedForce = false;
+          return this.refresh(next);
+        });
       return this.queued;
     }
     this.inflight = this.doRefresh(options).finally(() => {
@@ -406,10 +416,10 @@ export class TmbService {
     if (watches.length === 0 || !this.hasCredentials()) {
       return;
     }
-    if (this.lastErrorKind === 'key' && !force) {
+    const now = this.now();
+    if (this.lastErrorKind === 'key' && !force && now < this.nextReadAt) {
       return;
     }
-    const now = this.now();
     if (this.quotaPaused(now)) {
       // No request during a 429 pause, even for a device just created.
       await this.publishAll({ force: republish });
@@ -508,7 +518,10 @@ export class TmbService {
       this.pause = 'quota';
       this.nextReadAt = now + QUOTA_PAUSE_MINUTES * 60000;
     } else {
-      this.nextReadAt = now + this.config.refreshSeconds * 1000;
+      // A 429 pause no longer holds: the request went through to another error.
+      this.pause = null;
+      this.nextReadAt =
+        now + (kind === 'key' ? KEY_RETRY_MINUTES * 60 : this.config.refreshSeconds) * 1000;
     }
     if (this.lastError !== message) {
       logger.warn(`Cannot read TMB: ${message}`);
@@ -607,7 +620,11 @@ export class TmbService {
     this.soonDone.set(key, soon);
     const events = [];
     for (const arrival of arrivals) {
-      const seen = soon.get(arrival.key);
+      let seen = soon.get(arrival.key);
+      if (seen && arrival.expected - seen.expected > NEW_PASSAGE_MS) {
+        // The same vehicle on its next passage: a new arrival.
+        seen = null;
+      }
       if (!seen) {
         soon.set(arrival.key, {
           expected: arrival.expected,
@@ -898,6 +915,11 @@ export class TmbService {
     await this.save();
     await this.publishDiscovered();
     logger.info(`Stop added: ${watchName(watch, 'en')} [${place.id}]`);
+    if (this.isCreated(this.deviceId(watch))) {
+      // Added again while its device stayed in Gladys: read it now, no
+      // "Add to Gladys" will come to do it.
+      await this.refresh({ republish: true, force: true });
+    }
     return each(
       (lang) =>
         say(TEXT, lang, 'added', { name: watchName(watch, lang) }) +
