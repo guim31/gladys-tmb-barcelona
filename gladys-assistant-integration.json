@@ -1,177 +1,845 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "TMB Barcelona",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "Next bus and metro arrivals in Barcelona, in real time, from the official TMB API.",
+    "fr": "Prochains passages des bus et du métro de Barcelone, en temps réel, par l'API officielle de TMB.",
+    "de": "Nächste Busse und U-Bahnen in Barcelona in Echtzeit, über die offizielle API von TMB.",
+    "es": "Próximos autobuses y metros de Barcelona en tiempo real, con la API oficial de TMB."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
-  "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
-  "transports": ["local", "cloud"],
+  "docker_image": "ghcr.io/guim31/gladys-tmb-barcelona:1.0.0",
+  "gladys_version": ">=5.3.0",
+  "cover_image": "https://raw.githubusercontent.com/guim31/gladys-tmb-barcelona/main/cover.png",
+  "categories": ["transport"],
+  "countries": ["ES"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "How it works",
+        "fr": "Comment ça marche",
+        "de": "So funktioniert es",
+        "es": "Cómo funciona"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Create a free application on the TMB developer portal and paste its app_id and app_key below. Then find your stops with the actions, add them (with optional line and direction filters) and create their devices in the Discover tab.",
+        "fr": "Créez une application gratuite sur le portail développeurs de TMB et collez son app_id et son app_key ci-dessous. Cherchez ensuite vos arrêts avec les actions, ajoutez-les (avec des filtres facultatifs de ligne et de direction) et créez leurs appareils dans l'onglet Découverte.",
+        "de": "Lege im Entwicklerportal von TMB eine kostenlose Anwendung an und füge ihre app_id und ihren app_key unten ein. Suche dann deine Haltestellen mit den Aktionen, füge sie hinzu (optional mit Linien- und Richtungsfilter) und lege ihre Geräte im Tab „Entdecken“ an.",
+        "es": "Cree una aplicación gratuita en el portal de desarrolladores de TMB y pegue su app_id y su app_key abajo. Después busque sus paradas con las acciones, añádalas (con filtros opcionales de línea y dirección) y cree sus dispositivos en la pestaña Descubrir."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/guim31/gladys-tmb-barcelona/blob/main/docs/en.md",
+          "label": {
+            "en": "Setup guide",
+            "fr": "Guide d'installation",
+            "de": "Anleitung",
+            "es": "Guía de instalación"
+          }
+        },
+        {
+          "url": "https://developer.tmb.cat",
+          "label": {
+            "en": "TMB developer portal (free)",
+            "fr": "Portail développeurs TMB (gratuit)",
+            "de": "TMB-Entwicklerportal (kostenlos)",
+            "es": "Portal de desarrolladores de TMB (gratuito)"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "app_id",
+      "type": "string",
+      "label": {
+        "en": "TMB app_id",
+        "fr": "app_id TMB",
+        "de": "TMB-app_id",
+        "es": "app_id de TMB"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Identifier of your application on developer.tmb.cat.",
+        "fr": "Identifiant de votre application sur developer.tmb.cat.",
+        "de": "Kennung deiner Anwendung auf developer.tmb.cat.",
+        "es": "Identificador de su aplicación en developer.tmb.cat."
+      },
+      "required": false
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "app_key",
+      "type": "secret",
+      "label": {
+        "en": "TMB app_key",
+        "fr": "app_key TMB",
+        "de": "TMB-app_key",
+        "es": "app_key de TMB"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "Key of the same application. Without both, nothing is read.",
+        "fr": "Clé de la même application. Sans les deux, rien n'est lu.",
+        "de": "Schlüssel derselben Anwendung. Ohne beide wird nichts gelesen.",
+        "es": "Clave de la misma aplicación. Sin ambos no se lee nada."
+      },
+      "required": false
     },
     {
-      "key": "unit",
+      "key": "language",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "label": {
+        "en": "Language of the texts",
+        "fr": "Langue des textes",
+        "de": "Sprache der Texte",
+        "es": "Idioma de los textos"
+      },
+      "description": {
+        "en": "Language of the feature names, of the widget and of the sentences sent to your scenes. Stop and destination names stay in Catalan. Feature names are set when a device is created.",
+        "fr": "Langue des noms de fonctionnalités, du widget et des phrases envoyées à vos scènes. Les noms d'arrêts et de destinations restent en catalan. Les noms sont fixés à la création de l'appareil.",
+        "de": "Sprache der Funktionsnamen, des Widgets und der Sätze für deine Szenen. Haltestellen und Ziele bleiben Katalanisch. Die Namen werden beim Anlegen des Geräts festgelegt.",
+        "es": "Idioma de los nombres de funciones, del widget y de las frases enviadas a sus escenas. Las paradas y destinos siguen en catalán. Los nombres se fijan al crear el dispositivo."
+      },
       "required": false,
-      "default": "celsius",
+      "default": "fr",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "Anglais",
+            "de": "Englisch",
+            "es": "Inglés"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "French",
+            "fr": "Français",
+            "de": "Französisch",
+            "es": "Francés"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "German",
+            "fr": "Allemand",
+            "de": "Deutsch",
+            "es": "Alemán"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Spanish",
+            "fr": "Espagnol",
+            "de": "Spanisch",
+            "es": "Español"
+          }
+        }
       ]
     },
     {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "key": "refresh_interval",
+      "type": "select",
+      "label": {
+        "en": "Refresh interval",
+        "fr": "Fréquence de mise à jour",
+        "de": "Aktualisierungsintervall",
+        "es": "Intervalo de actualización"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "One request per watched bus stop and one for all the metro stations, per read. Between two reads the countdowns go on; at night, with nothing announced, one read every 15 min.",
+        "fr": "Une requête par arrêt de bus suivi et une pour toutes les stations de métro, par lecture. Entre deux lectures, les comptes à rebours continuent ; la nuit, sans passage annoncé, une lecture tous les quarts d'heure.",
+        "de": "Pro Lesen eine Anfrage je Bushaltestelle und eine für alle U-Bahn-Stationen. Dazwischen laufen die Countdowns weiter; nachts, ohne angekündigte Ankunft, alle 15 Min. ein Lesen.",
+        "es": "Una petición por parada de autobús seguida y una para todas las estaciones de metro, por lectura. Entre dos lecturas las cuentas atrás siguen; de noche, sin llegadas, una lectura cada 15 min."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": "120",
+      "options": [
+        {
+          "value": "60",
+          "label": {
+            "en": "1 minute",
+            "fr": "1 minute",
+            "de": "1 Minute",
+            "es": "1 minuto"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "2 minutes",
+            "fr": "2 minutes",
+            "de": "2 Minuten",
+            "es": "2 minutos"
+          }
+        },
+        {
+          "value": "180",
+          "label": {
+            "en": "3 minutes",
+            "fr": "3 minutes",
+            "de": "3 Minuten",
+            "es": "3 minutos"
+          }
+        },
+        {
+          "value": "300",
+          "label": {
+            "en": "5 minutes",
+            "fr": "5 minutes",
+            "de": "5 Minuten",
+            "es": "5 minutos"
+          }
+        },
+        {
+          "value": "600",
+          "label": {
+            "en": "10 minutes",
+            "fr": "10 minutes",
+            "de": "10 Minuten",
+            "es": "10 minutos"
+          }
+        }
+      ]
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "search_stops",
+      "label": {
+        "en": "Find a stop",
+        "fr": "Chercher un arrêt",
+        "de": "Haltestelle suchen",
+        "es": "Buscar una parada"
+      },
+      "description": {
+        "en": "Lists the bus stops and metro stations matching a name or a code, with their code.",
+        "fr": "Liste les arrêts de bus et stations de métro qui correspondent à un nom ou un code, avec leur code.",
+        "de": "Listet die Bushaltestellen und U-Bahn-Stationen zu einem Namen oder Code mit ihrem Code auf.",
+        "es": "Muestra las paradas de autobús y estaciones de metro que coinciden con un nombre o código, con su código."
+      },
+      "timeout_seconds": 120,
       "fields": [
         {
-          "key": "device",
+          "key": "query",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Name or code",
+            "fr": "Nom ou code",
+            "de": "Name oder Code",
+            "es": "Nombre o código"
+          },
+          "placeholder": {
+            "en": "e.g. Catalunya",
+            "fr": "ex. Catalunya",
+            "de": "z. B. Catalunya",
+            "es": "p. ej. Catalunya"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "required": false,
+          "label": {
+            "en": "Bus or metro (empty: both)",
+            "fr": "Bus ou métro (vide : les deux)",
+            "de": "Bus oder U-Bahn (leer: beide)",
+            "es": "Autobús o metro (vacío: ambos)"
+          },
+          "options": [
+            {
+              "value": "bus",
+              "label": {
+                "en": "Bus stop",
+                "fr": "Arrêt de bus",
+                "de": "Bushaltestelle",
+                "es": "Parada de autobús"
+              }
+            },
+            {
+              "value": "metro",
+              "label": {
+                "en": "Metro station",
+                "fr": "Station de métro",
+                "de": "U-Bahn-Station",
+                "es": "Estación de metro"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "add_stop",
+      "label": {
+        "en": "Add a stop",
+        "fr": "Ajouter un arrêt",
+        "de": "Haltestelle hinzufügen",
+        "es": "Añadir una parada"
+      },
+      "description": {
+        "en": "Watches the arrivals of a bus stop or a metro station, with optional line and direction filters.",
+        "fr": "Suit les passages d'un arrêt de bus ou d'une station de métro, avec des filtres facultatifs de ligne et de direction.",
+        "de": "Verfolgt die Ankünfte an einer Bushaltestelle oder U-Bahn-Station, optional nach Linie und Richtung gefiltert.",
+        "es": "Sigue las llegadas de una parada de autobús o estación de metro, con filtros opcionales de línea y dirección."
+      },
+      "timeout_seconds": 120,
+      "fields": [
+        {
+          "key": "mode",
+          "type": "select",
+          "required": true,
+          "label": {
+            "en": "Bus or metro",
+            "fr": "Bus ou métro",
+            "de": "Bus oder U-Bahn",
+            "es": "Autobús o metro"
+          },
+          "options": [
+            {
+              "value": "bus",
+              "label": {
+                "en": "Bus stop",
+                "fr": "Arrêt de bus",
+                "de": "Bushaltestelle",
+                "es": "Parada de autobús"
+              }
+            },
+            {
+              "value": "metro",
+              "label": {
+                "en": "Metro station",
+                "fr": "Station de métro",
+                "de": "U-Bahn-Station",
+                "es": "Estación de metro"
+              }
+            }
+          ]
+        },
+        {
+          "key": "stop",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Name or code",
+            "fr": "Nom ou code",
+            "de": "Name oder Code",
+            "es": "Nombre o código"
+          },
+          "description": {
+            "en": "The code (in brackets) is shown by \"Find a stop\": use it when several share a name. A bus stop code is also on the stop itself.",
+            "fr": "Le code (entre crochets) est donné par « Chercher un arrêt » : utilisez-le quand plusieurs ont le même nom. Le code d'un arrêt de bus figure aussi sur l'arrêt.",
+            "de": "Den Code (in Klammern) zeigt „Haltestelle suchen“: nimm ihn, wenn mehrere gleich heißen. Der Code einer Bushaltestelle steht auch an der Haltestelle.",
+            "es": "El código (entre corchetes) lo da «Buscar una parada»: úselo cuando varias tienen el mismo nombre. El código de una parada de autobús figura también en la parada."
+          },
+          "placeholder": {
+            "en": "e.g. 1103 or Catalunya",
+            "fr": "ex. 1103 ou Catalunya",
+            "de": "z. B. 1103 oder Catalunya",
+            "es": "p. ej. 1103 o Catalunya"
+          }
+        },
+        {
+          "key": "lines",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Lines (empty: all)",
+            "fr": "Lignes (vide : toutes)",
+            "de": "Linien (leer: alle)",
+            "es": "Líneas (vacío: todas)"
+          },
+          "description": {
+            "en": "Separated by commas, as TMB writes them: V15, H12, 59, L1, L3.",
+            "fr": "Séparées par des virgules, telles que TMB les écrit : V15, H12, 59, L1, L3.",
+            "de": "Durch Kommas getrennt, wie TMB sie schreibt: V15, H12, 59, L1, L3.",
+            "es": "Separadas por comas, tal como las escribe TMB: V15, H12, 59, L1, L3."
+          },
+          "placeholder": {
+            "en": "e.g. V15, H16",
+            "fr": "ex. V15, H16",
+            "de": "z. B. V15, H16",
+            "es": "p. ej. V15, H16"
+          }
+        },
+        {
+          "key": "direction",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Direction (empty: all)",
+            "fr": "Direction (vide : toutes)",
+            "de": "Richtung (leer: alle)",
+            "es": "Dirección (vacío: todas)"
+          },
+          "description": {
+            "en": "Part of the destination: Barceloneta, Fondo, Hospital de Bellvitge…",
+            "fr": "Partie de la destination : Barceloneta, Fondo, Hospital de Bellvitge…",
+            "de": "Teil des Ziels: Barceloneta, Fondo, Hospital de Bellvitge…",
+            "es": "Parte del destino: Barceloneta, Fondo, Hospital de Bellvitge…"
+          },
+          "placeholder": {
+            "en": "e.g. Fondo",
+            "fr": "ex. Fondo",
+            "de": "z. B. Fondo",
+            "es": "p. ej. Fondo"
+          }
+        }
+      ]
+    },
+    {
+      "key": "remove_stop",
+      "label": {
+        "en": "Remove a stop",
+        "fr": "Retirer un arrêt",
+        "de": "Haltestelle entfernen",
+        "es": "Quitar una parada"
+      },
+      "description": {
+        "en": "Stops watching it. Its device stays in Gladys until you delete it.",
+        "fr": "Arrête de le suivre. Son appareil reste dans Gladys jusqu'à ce que vous le supprimiez.",
+        "de": "Beendet die Verfolgung. Das Gerät bleibt in Gladys, bis du es löschst.",
+        "es": "Deja de seguirla. Su dispositivo permanece en Gladys hasta que lo elimine."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "name",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Name or code",
+            "fr": "Nom ou code",
+            "de": "Name oder Code",
+            "es": "Nombre o código"
+          },
+          "placeholder": {
+            "en": "e.g. Catalunya (Metro · L1)",
+            "fr": "ex. Catalunya (Métro · L1)",
+            "de": "z. B. Catalunya (U-Bahn · L1)",
+            "es": "p. ej. Catalunya (Metro · L1)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "status",
+      "label": {
+        "en": "Show what is watched",
+        "fr": "Voir ce qui est suivi",
+        "de": "Verfolgte anzeigen",
+        "es": "Ver lo que se sigue"
+      },
+      "description": {
+        "en": "Lists the watched stops, the last read and the requests of the day.",
+        "fr": "Liste les arrêts suivis, la dernière lecture et les requêtes du jour.",
+        "de": "Listet die verfolgten Haltestellen, das letzte Lesen und die Anfragen des Tages auf.",
+        "es": "Muestra las paradas seguidas, la última lectura y las peticiones del día."
+      },
+      "timeout_seconds": 10
+    }
+  ],
+  "widgets": [
+    {
+      "key": "arrivals",
+      "label": {
+        "en": "Next arrivals",
+        "fr": "Prochains passages",
+        "de": "Nächste Ankünfte",
+        "es": "Próximas llegadas"
+      },
+      "description": {
+        "en": "The next buses or trains of a watched stop, in real time.",
+        "fr": "Les prochains bus ou métros d'un arrêt suivi, en temps réel.",
+        "de": "Die nächsten Busse oder Bahnen einer verfolgten Haltestelle, in Echtzeit.",
+        "es": "Los próximos autobuses o metros de una parada seguida, en tiempo real."
+      },
+      "icon": "clock",
+      "settings": [
+        {
+          "key": "stop",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "required": true,
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        },
+        {
+          "key": "show_legend",
+          "type": "boolean",
+          "default": true,
+          "label": {
+            "en": "Show the legend",
+            "fr": "Afficher la légende",
+            "de": "Legende anzeigen",
+            "es": "Mostrar la leyenda"
+          }
         }
       ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "arrival_soon",
+      "label": {
+        "en": "Arrival soon",
+        "fr": "Passage imminent",
+        "de": "Ankunft bald",
+        "es": "Llegada próxima"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A bus or train reaches a watched stop in the chosen number of minutes: once per arrival.",
+        "fr": "Un bus ou un métro arrive à un arrêt suivi dans le nombre de minutes choisi : une fois par passage.",
+        "de": "Ein Bus oder eine Bahn erreicht eine verfolgte Haltestelle in der gewählten Minutenzahl: einmal pro Ankunft.",
+        "es": "Un autobús o metro llega a una parada seguida en el número de minutos elegido: una vez por llegada."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "stop",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "required": true,
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "line",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Line (empty: any)",
+            "fr": "Ligne (vide : toutes)",
+            "de": "Linie (leer: alle)",
+            "es": "Línea (vacío: todas)"
+          },
+          "description": {
+            "en": "Exactly as TMB writes it, capitals included: V15, H12, 59, L1, L9S.",
+            "fr": "Exactement comme TMB l'écrit, majuscules comprises : V15, H12, 59, L1, L9S.",
+            "de": "Genau wie TMB sie schreibt, mit Großbuchstaben: V15, H12, 59, L1, L9S.",
+            "es": "Exactamente como la escribe TMB, mayúsculas incluidas: V15, H12, 59, L1, L9S."
+          },
+          "placeholder": {
+            "en": "e.g. V15",
+            "fr": "ex. V15",
+            "de": "z. B. V15",
+            "es": "p. ej. V15"
+          }
+        },
+        {
+          "key": "threshold",
+          "type": "select",
+          "required": true,
+          "label": {
+            "en": "Arrives in",
+            "fr": "Arrive dans",
+            "de": "Kommt in",
+            "es": "Llega en"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "1",
+              "label": {
+                "en": "1 min",
+                "fr": "1 min",
+                "de": "1 Min.",
+                "es": "1 min"
+              }
+            },
+            {
+              "value": "2",
+              "label": {
+                "en": "2 min",
+                "fr": "2 min",
+                "de": "2 Min.",
+                "es": "2 min"
+              }
+            },
+            {
+              "value": "3",
+              "label": {
+                "en": "3 min",
+                "fr": "3 min",
+                "de": "3 Min.",
+                "es": "3 min"
+              }
+            },
+            {
+              "value": "4",
+              "label": {
+                "en": "4 min",
+                "fr": "4 min",
+                "de": "4 Min.",
+                "es": "4 min"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "en": "5 min",
+                "fr": "5 min",
+                "de": "5 Min.",
+                "es": "5 min"
+              }
+            },
+            {
+              "value": "6",
+              "label": {
+                "en": "6 min",
+                "fr": "6 min",
+                "de": "6 Min.",
+                "es": "6 min"
+              }
+            },
+            {
+              "value": "7",
+              "label": {
+                "en": "7 min",
+                "fr": "7 min",
+                "de": "7 Min.",
+                "es": "7 min"
+              }
+            },
+            {
+              "value": "8",
+              "label": {
+                "en": "8 min",
+                "fr": "8 min",
+                "de": "8 Min.",
+                "es": "8 min"
+              }
+            },
+            {
+              "value": "10",
+              "label": {
+                "en": "10 min",
+                "fr": "10 min",
+                "de": "10 Min.",
+                "es": "10 min"
+              }
+            },
+            {
+              "value": "12",
+              "label": {
+                "en": "12 min",
+                "fr": "12 min",
+                "de": "12 Min.",
+                "es": "12 min"
+              }
+            },
+            {
+              "value": "15",
+              "label": {
+                "en": "15 min",
+                "fr": "15 min",
+                "de": "15 Min.",
+                "es": "15 min"
+              }
+            },
+            {
+              "value": "20",
+              "label": {
+                "en": "20 min",
+                "fr": "20 min",
+                "de": "20 Min.",
+                "es": "20 min"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "stop_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line",
+            "fr": "Ligne",
+            "de": "Linie",
+            "es": "Línea"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Ziel",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "expected_time",
+          "type": "string",
+          "label": {
+            "en": "Predicted time",
+            "fr": "Heure prévue",
+            "de": "Erwartete Uhrzeit",
+            "es": "Hora prevista"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Arrives in (minutes)",
+            "fr": "Arrive dans (minutes)",
+            "de": "Kommt in (Minuten)",
+            "es": "Llega en (minutos)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "get_next_arrivals",
+      "label": {
+        "en": "Read the next arrivals",
+        "fr": "Lire les prochains passages",
+        "de": "Nächste Ankünfte lesen",
+        "es": "Leer las próximas llegadas"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "The next arrivals of a watched stop, with a sentence ready to send: \"V15 to Barceloneta at Pl Catalunya: in 3 and 9 min\".",
+        "fr": "Les prochains passages d'un arrêt suivi, avec une phrase prête à envoyer : « V15 vers Barceloneta à Pl Catalunya : dans 3 et 9 min ».",
+        "de": "Die nächsten Ankünfte einer verfolgten Haltestelle, mit einem fertigen Satz: „V15 nach Barceloneta ab Pl Catalunya: in 3 und 9 Min.“.",
+        "es": "Las próximas llegadas de una parada seguida, con una frase lista para enviar: «V15 hacia Barceloneta en Pl Catalunya: en 3 y 9 min»."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
+          "key": "stop",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "required": true,
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Line (empty: any)",
+            "fr": "Ligne (vide : toutes)",
+            "de": "Linie (leer: alle)",
+            "es": "Línea (vacío: todas)"
+          },
+          "description": {
+            "en": "Exactly as TMB writes it, capitals included: V15, H12, 59, L1, L9S.",
+            "fr": "Exactement comme TMB l'écrit, majuscules comprises : V15, H12, 59, L1, L9S.",
+            "de": "Genau wie TMB sie schreibt, mit Großbuchstaben: V15, H12, 59, L1, L9S.",
+            "es": "Exactamente como la escribe TMB, mayúsculas incluidas: V15, H12, 59, L1, L9S."
+          },
+          "placeholder": {
+            "en": "e.g. V15",
+            "fr": "ex. V15",
+            "de": "z. B. V15",
+            "es": "p. ej. V15"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "sentence",
+          "type": "string",
+          "label": {
+            "en": "Sentence",
+            "fr": "Phrase",
+            "de": "Satz",
+            "es": "Frase"
+          }
+        },
+        {
+          "key": "stop_name",
+          "type": "string",
+          "label": {
+            "en": "Stop",
+            "fr": "Arrêt",
+            "de": "Haltestelle",
+            "es": "Parada"
+          }
+        },
+        {
+          "key": "line",
+          "type": "string",
+          "label": {
+            "en": "Line of the next arrival",
+            "fr": "Ligne du prochain passage",
+            "de": "Linie der nächsten Ankunft",
+            "es": "Línea de la próxima llegada"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Ziel",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes to wait",
+            "fr": "Minutes d'attente",
+            "de": "Minuten Wartezeit",
+            "es": "Minutos de espera"
+          }
+        },
+        {
+          "key": "following_minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes to the following one",
+            "fr": "Minutes jusqu'au suivant",
+            "de": "Minuten bis zur nächsten",
+            "es": "Minutos hasta la siguiente"
+          }
+        },
+        {
+          "key": "expected_time",
+          "type": "string",
+          "label": {
+            "en": "Predicted time",
+            "fr": "Heure prévue",
+            "de": "Erwartete Uhrzeit",
+            "es": "Hora prevista"
+          }
         }
       ]
-    }
-  ],
-  "widgets": [
-    {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
-      },
-      "icon": "activity",
-      "action_timeout_seconds": 15
     }
   ]
 }

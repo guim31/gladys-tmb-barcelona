@@ -1,0 +1,69 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "ESTACIONS_LINIA.4",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.169, 41.386]
+      },
+      "properties": {
+        "CODI_ESTACIO": 326,
+        "CODI_ESTACIO_LINIA": 326,
+        "CODI_GRUP_ESTACIO": 6660126,
+        "NOM_ESTACIO": "Catalunya",
+        "CODI_LINIA": 3,
+        "NOM_LINIA": "L3",
+        "NOM_TIPUS_ESTAT": "Operatiu",
+        "DATA": "2026-11-26Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ESTACIONS_LINIA.5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.164, 41.3915]
+      },
+      "properties": {
+        "CODI_ESTACIO": 327,
+        "CODI_ESTACIO_LINIA": 327,
+        "CODI_GRUP_ESTACIO": 6660327,
+        "NOM_ESTACIO": "Passeig de Gràcia",
+        "CODI_LINIA": 3,
+        "NOM_LINIA": "L3",
+        "NOM_TIPUS_ESTAT": "Operatiu",
+        "DATA": "2026-11-26Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ESTACIONS_LINIA.6",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.1597, 41.396]
+      },
+      "properties": {
+        "CODI_ESTACIO": 330,
+        "CODI_ESTACIO_LINIA": 330,
+        "CODI_GRUP_ESTACIO": 6660330,
+        "NOM_ESTACIO": "Diagonal",
+        "CODI_LINIA": 3,
+        "NOM_LINIA": "L3",
+        "NOM_TIPUS_ESTAT": "Operatiu",
+        "DATA": "2026-11-26Z"
+      }
+    }
+  ],
+  "totalFeatures": 3,
+  "numberMatched": 3,
+  "numberReturned": 3,
+  "timeStamp": "2026-11-26T07:00:00.000Z",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::4326"
+    }
+  }
+}

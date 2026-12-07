@@ -32,15 +32,19 @@ pushing.
 
 ```
 index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
+src/app.js                        registers every handler on the SDK (actions, scenes, widget)
+src/tmb.js                        TMB API client (itransit bus/metro, transit stops/stations)
+src/arrivals.js                   parsing of the real-time answers, filters, countdowns
+src/service.js                    watches, /data, timers (reads and ticks), states, trigger, actions
+src/devices.js                    the stop device and its states
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
 src/widgets.js                    dashboard widget handlers (manifest `widgets`)
+src/messages.js                   every text, in en/fr/de/es
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
+src/store.js                      /data/watch.json, atomic and coalesced writes
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
-test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+docs/{en,fr,de,es}.md             user documentation, re-hosted by Gladys (mandatory)
+test/                             node --test, against the SDK's fake Gladys and a fake TMB server
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 
@@ -259,3 +263,24 @@ long, et sur un « Sie »/« Ihr… » de politesse en allemand. Le store exige 
 - Docs `en`, `fr`, `de`, `es` avec les mêmes sections.
 - Chauffe, ouverture, sécurité : ne rien rendre pilotable « comme un thermostat » ou par un assistant
   vocal quand une erreur serait dangereuse (leçon d'OctoPrint).
+
+## TMB Barcelona (propre à cette intégration)
+
+- API officielle `https://api.tmb.cat/v1`, `app_id` et `app_key` gratuits (developer.tmb.cat) en
+  paramètres de requête : jamais d'URL dans un log ni dans une erreur. Aucun quota publié.
+- Formes de réponse relevées par tmb-cli (alegoml, MIT, `docs/tmb-api.md`, octobre 2026), reprises
+  dans `test/fixtures/tmb` : identifiants faux ou absents = **401 en text/plain** (pas 403 comme le
+  dit le swagger) ; arrêt de bus inconnu = **200 avec `parades: []`** ; `codi_linia` entier ;
+  `temps_arribada` en millisecondes epoch, pas de champ « minutes ».
+- Métro : le temps réel prend **un code par ligne et par station** (Catalunya = 126 sur L1, 326 sur
+  L3), reliés par `CODI_GRUP_ESTACIO` (6660126). Un suivi de station stocke donc le code de groupe
+  (identifiant de l'appareil) et la liste des codes par ligne (paramètre `codes`). Toutes les stations
+  suivies partent en **une seule requête** `estacions=126,326,…`.
+- `transit/parades` pèse ~2,7 Mo : téléchargé seulement pour une recherche par nom (gardé 24 h en
+  mémoire). Un ajout par code de bus passe par le temps réel, qui donne `nom_parada` (vide la nuit :
+  repli sur la liste).
+- Pas de retard, d'horaire théorique ni de suppression dans le temps réel TMB : d'où un seul
+  déclencheur (`arrival_soon`). La clé d'un passage est le véhicule (`id_bus`, `codi_servei`) pour
+  rester stable d'une lecture à l'autre.
+- Un filtre de ligne de bus n'est pas refusé s'il ne passe rien en ce moment (ligne sans bus en
+  route, nuit) : une remarque seulement. Celui d'une station de métro est vérifié (lignes connues).

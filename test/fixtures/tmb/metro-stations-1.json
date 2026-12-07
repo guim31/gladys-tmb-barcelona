@@ -1,0 +1,69 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "ESTACIONS_LINIA.1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.136, 41.3756]
+      },
+      "properties": {
+        "CODI_ESTACIO": 120,
+        "CODI_ESTACIO_LINIA": 120,
+        "CODI_GRUP_ESTACIO": 6660120,
+        "NOM_ESTACIO": "Plaça de Sants",
+        "CODI_LINIA": 1,
+        "NOM_LINIA": "L1",
+        "NOM_TIPUS_ESTAT": "Operatiu",
+        "DATA": "2026-11-26Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ESTACIONS_LINIA.2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.1683, 41.3864]
+      },
+      "properties": {
+        "CODI_ESTACIO": 126,
+        "CODI_ESTACIO_LINIA": 126,
+        "CODI_GRUP_ESTACIO": 6660126,
+        "NOM_ESTACIO": "Catalunya",
+        "CODI_LINIA": 1,
+        "NOM_LINIA": "L1",
+        "NOM_TIPUS_ESTAT": "Operatiu",
+        "DATA": "2026-11-26Z"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ESTACIONS_LINIA.3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2.1729, 41.3888]
+      },
+      "properties": {
+        "CODI_ESTACIO": 127,
+        "CODI_ESTACIO_LINIA": 127,
+        "CODI_GRUP_ESTACIO": 6660127,
+        "NOM_ESTACIO": "Urquinaona",
+        "CODI_LINIA": 1,
+        "NOM_LINIA": "L1",
+        "NOM_TIPUS_ESTAT": "Operatiu",
+        "DATA": "2026-11-26Z"
+      }
+    }
+  ],
+  "totalFeatures": 3,
+  "numberMatched": 3,
+  "numberReturned": 3,
+  "timeStamp": "2026-11-26T07:00:00.000Z",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::4326"
+    }
+  }
+}

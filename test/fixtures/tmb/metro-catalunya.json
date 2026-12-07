@@ -1,0 +1,119 @@
+{
+  "timestamp": 1795680000000,
+  "linies": [
+    {
+      "codi_linia": 1,
+      "nom_linia": "L1",
+      "nom_familia": "Metro",
+      "codi_familia": 1,
+      "color_linia": "CE1126",
+      "estacions": [
+        {
+          "codi_via": 1,
+          "id_sentit": 1,
+          "codi_estacio": 126,
+          "linies_trajectes": [
+            {
+              "codi_linia": 1,
+              "nom_linia": "L1",
+              "color_linia": "CE1126",
+              "codi_trajecte": "0011",
+              "desti_trajecte": "Fondo",
+              "propers_trens": [
+                {
+                  "codi_servei": "121",
+                  "temps_arribada": 1795680095000
+                },
+                {
+                  "codi_servei": "125",
+                  "temps_arribada": 1795680395000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "codi_via": 2,
+          "id_sentit": 2,
+          "codi_estacio": 126,
+          "linies_trajectes": [
+            {
+              "codi_linia": 1,
+              "nom_linia": "L1",
+              "color_linia": "CE1126",
+              "codi_trajecte": "0012",
+              "desti_trajecte": "Hospital de Bellvitge",
+              "propers_trens": [
+                {
+                  "codi_servei": "118",
+                  "temps_arribada": 1795680200000
+                },
+                {
+                  "codi_servei": "133",
+                  "temps_arribada": 1795680520000
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codi_linia": 3,
+      "nom_linia": "L3",
+      "nom_familia": "Metro",
+      "codi_familia": 1,
+      "color_linia": "339933",
+      "estacions": [
+        {
+          "codi_via": 1,
+          "id_sentit": 1,
+          "codi_estacio": 326,
+          "linies_trajectes": [
+            {
+              "codi_linia": 3,
+              "nom_linia": "L3",
+              "color_linia": "339933",
+              "codi_trajecte": "0031",
+              "desti_trajecte": "Trinitat Nova",
+              "propers_trens": [
+                {
+                  "codi_servei": "312",
+                  "temps_arribada": 1795680045000
+                },
+                {
+                  "codi_servei": "317",
+                  "temps_arribada": 1795680305000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "codi_via": 2,
+          "id_sentit": 2,
+          "codi_estacio": 326,
+          "linies_trajectes": [
+            {
+              "codi_linia": 3,
+              "nom_linia": "L3",
+              "color_linia": "339933",
+              "codi_trajecte": "0032",
+              "desti_trajecte": "Zona Universitària",
+              "propers_trens": [
+                {
+                  "codi_servei": "309",
+                  "temps_arribada": 1795680150000
+                },
+                {
+                  "codi_servei": "322",
+                  "temps_arribada": 1795680470000
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "timestamp": 1795680000000,
+  "parades": [
+    {
+      "codi_parada": "1103",
+      "nom_parada": "Pl Catalunya - Portal de l'Àngel",
+      "linies_trajectes": [
+        {
+          "id_operador": 2,
+          "transit_namespace": "bus",
+          "codi_linia": 215,
+          "nom_linia": "V15",
+          "id_sentit": 1,
+          "codi_trajecte": "2151",
+          "desti_trajecte": "Barceloneta",
+          "propers_busos": [
+            {
+              "temps_arribada": 1795680130000,
+              "id_bus": 4101,
+              "info_bus": {
+                "accessibilitat": {
+                  "estat_rampa": "SENSE_INCIDENCIA"
+                }
+              }
+            },
+            {
+              "temps_arribada": 1795680610000,
+              "id_bus": 4123,
+              "info_bus": {
+                "accessibilitat": {
+                  "estat_rampa": "SENSE_INCIDENCIA"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id_operador": 2,
+          "transit_namespace": "bus",
+          "codi_linia": 217,
+          "nom_linia": "V17",
+          "id_sentit": 1,
+          "codi_trajecte": "2171",
+          "desti_trajecte": "Pl Catalunya",
+          "propers_busos": [
+            {
+              "temps_arribada": 1795680250000,
+              "id_bus": 4210,
+              "info_bus": {
+                "accessibilitat": {
+                  "estat_rampa": "SENSE_INCIDENCIA"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id_operador": 2,
+          "transit_namespace": "bus",
+          "codi_linia": 255,
+          "nom_linia": "55",
+          "id_sentit": 2,
+          "codi_trajecte": "0552",
+          "desti_trajecte": "Parc Tecnològic",
+          "propers_busos": [
+            {
+              "temps_arribada": 1795680420000,
+              "id_bus": 7311,
+              "info_bus": {
+                "accessibilitat": {
+                  "estat_rampa": "SENSE_INCIDENCIA"
+                }
+              }
+            },
+            {
+              "temps_arribada": 1795681380000,
+              "id_bus": 7342,
+              "info_bus": {
+                "accessibilitat": {
+                  "estat_rampa": "SENSE_INCIDENCIA"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id_operador": 7,
+          "transit_namespace": "amb",
+          "codi_linia": 299,
+          "nom_linia": "N9",
+          "id_sentit": 1,
+          "codi_trajecte": "N091",
+          "desti_trajecte": "Pl Catalunya",
+          "propers_busos": []
+        }
+      ]
+    }
+  ]
+}

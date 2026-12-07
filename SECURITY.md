@@ -30,6 +30,13 @@ Gladys before reporting a problem.
 
 In scope: the code of this repository and the Docker image it publishes.
 
+The integration stores the TMB `app_id` and `app_key` in the Gladys
+configuration (the key in a `secret` field, never shown back in the
+interface). It sends them only to `api.tmb.cat` over HTTPS, in the query string
+the API requires, and never writes them to a log, an error message or `/data`.
+It writes a single file, `/data/watch.json`: the watched stops and their
+filters, and the ones removed. It opens no port.
+
 Out of scope: Gladys Assistant itself (see its
 [security policy](https://github.com/GladysAssistant/Gladys/security/policy)),
 and the third-party services and devices the integration talks to.
